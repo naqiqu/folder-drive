@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akses Folder</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#111827;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+
+    .box{
+      background:#1f2937;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      width:300px;
+      box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+
+    input{
+      width:90%;
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      margin-top:10px;
+    }
+
+    button{
+      margin-top:15px;
+      padding:10px 20px;
+      border:none;
+      border-radius:8px;
+      background:#3b82f6;
+      color:white;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#2563eb;
+    }
+
+    #pesan{
+      margin-top:15px;
+      color:#f87171;
+    }
+
+    a{
+      color:#4ade80;
+      text-decoration:none;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Masukkan Kode</h2>
+
+  <input type="password" id="kode" placeholder="Masukkan kode">
+
+  <br>
+
+  <button onclick="cekKode()">Masuk</button>
+
+  <div id="pesan"></div>
+</div>
+
+<script>
+function cekKode(){
+
+  // GANTI PASSWORD DI SINI
+  let password = "Danadyaksa 25/26";
+
+  // GANTI LINK GOOGLE DRIVE DI SINI
+  let linkDrive = "https://drive.google.com/drive/folders/1RaOBIrMVgrEvI2shT7t3ZhP4s7h2eUcA?usp=drive_link";
+
+  let input = document.getElementById("kode").value;
+  let pesan = document.getElementById("pesan");
+
+  if(input === password){
+    pesan.innerHTML =
+    `<br><a href="${linkDrive}" target="_blank">Buka Folder Google Drive</a>`;
+  }else{
+    pesan.innerHTML = "Kode salah!";
+  }
+}
+</script>
+
+</body>
+</html>
